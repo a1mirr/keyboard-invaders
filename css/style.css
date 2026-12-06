@@ -299,6 +299,15 @@ body:not(.in-game) #hud-top { visibility: hidden; }
 .stat-card .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .stat-card .v { margin-top: 3px; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .stat-card .v small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.records { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 0 0 16px; }
+.rec-title { margin-bottom: 6px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.rec-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.rec-table th { padding: 2px 6px; font-size: 11px; font-weight: 400; color: var(--muted); text-align: right; }
+.rec-table td { padding: 3px 6px; border-top: 1px solid var(--line); text-align: right; }
+.rec-table th:first-child, .rec-table td:first-child { text-align: left; color: var(--muted); }
+.rec-table .lang { text-align: left; }
+.rec-table tr.me td { color: var(--fuel); font-weight: 800; background: rgba(255, 194, 51, 0.08); }
+.rec-table tr.gap td { padding: 0; border: 0; color: var(--muted); text-align: center; line-height: 1; }
 .weak { margin: 0 0 18px; }
 .weak-title { margin-bottom: 8px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -309,5 +318,5 @@ body:not(.in-game) #hud-top { visibility: hidden; }
 @media (max-width: 820px) {
   #panel { flex-direction: column; gap: 10px; }
   #kb-wrap { align-items: center; }
-  .settings-grid, .options { grid-template-columns: 1fr; }
+  .settings-grid, .options, .records { grid-template-columns: 1fr; }
 }

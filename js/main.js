@@ -139,7 +139,7 @@
     if (!app.layout) return;
     $('layout-note').textContent =
       app.pack.match === 'code' ? t('menu.codeNote') : t('menu.layoutNote', { layout: KI.layoutOsName(app.layout, KI.i18n.lang) });
-    const best = S.data.best[app.pack.id];
+    const best = KI.records.best(app.pack.id);
     $('menu-best').textContent = best ? t('menu.best', { score: best }) : '';
   }
 
@@ -162,7 +162,6 @@
     app.typing = new KI.TypingSession(app.pack);
     $('reading').classList.toggle('hidden', !app.pack.reading);
     app.mismatch = 0;
-    app.typoGraceUntil = 0;
     app.deadTimer = 0;
     app.state = 'playing';
     document.body.classList.add('in-game');
@@ -204,13 +203,16 @@
     const cpm = Math.round(st.correct / minutes);
     const wpm = Math.round(cpm / 5);
     const acc = Math.round(ty.accuracy() * 1000) / 10;
-    const best = S.data.best[app.pack.id] || 0;
-    const isBest = w.score > best;
-    if (isBest) {
-      S.data.best[app.pack.id] = w.score;
-      S.save();
-    }
-    $('over-newbest').classList.toggle('hidden', !isBest);
+    const run = { score: w.score, level: w.level, cpm, acc, time: Math.round(w.time), date: Date.now() };
+    const otherLangs = KI.records.all().some((r) => r.pack !== app.pack.id);
+    const ranks = run.score > 0 ? KI.records.add(app.pack.id, run) : null;
+    const isBest = !!ranks && ranks.rank === 1;
+    const bestKey = isBest && otherLangs && ranks.rankAll === 1 ? 'over.newBestAll' : 'over.newBest';
+    const newBest = $('over-newbest');
+    newBest.dataset.i18n = bestKey;
+    newBest.textContent = t(bestKey);
+    newBest.classList.toggle('hidden', !isBest);
+    renderRecords(ranks ? run : null, ranks);
     const cards = [
       ['over.score', w.score],
       ['over.level', w.level],
@@ -231,6 +233,43 @@
       ? weak.map(([c, n]) => `<span class="chip">${c === ' ' ? '␣' : esc(c)}<small>×${n}</small></span>`).join('')
       : `<span class="muted">${esc(t('over.none'))}</span>`;
     showScreen('over');
+  }
+
+  /** Two tables on the game-over screen: this language and all languages, current run highlighted. */
+  const REC_ROWS = 5;
+  function renderRecords(run, ranks) {
+    const pack = app.pack.id;
+    const isRun = (r) => !!run && r.score === run.score && r.date === run.date && (r.pack || pack) === pack;
+    const dash = '—';
+    const table = (entries, runRank, withLang) => {
+      const row = (r, rank) => {
+        const p = KI.wordPacks[r.pack || pack];
+        const when = r.date ? new Date(r.date).toLocaleDateString(KI.i18n.lang) + (r.time ? ' · ' + fmtTime(r.time) : '') : '';
+        return (
+          `<tr class="${isRun(r) ? 'me' : ''}" title="${esc(when)}"><td>${rank}</td>` +
+          (withLang ? `<td class="lang" title="${esc(p.name)}">${esc(p.lang.toUpperCase())}</td>` : '') +
+          `<td>${r.score}</td><td>${r.level || dash}</td><td>${r.cpm != null ? r.cpm : dash}</td>` +
+          `<td>${r.acc != null ? r.acc + '%' : dash}</td></tr>`
+        );
+      };
+      const rows = entries.slice(0, REC_ROWS).map((r, i) => row(r, i + 1));
+      if (run && runRank > REC_ROWS) {
+        rows.push(`<tr class="gap"><td colspan="${withLang ? 6 : 5}">⋯</td></tr>`);
+        rows.push(row(Object.assign({ pack }, run), runRank));
+      }
+      const head =
+        `<tr><th>#</th>${withLang ? `<th class="lang">${esc(t('rec.lang'))}</th>` : ''}` +
+        `<th>${esc(t('over.score'))}</th><th>${esc(t('rec.level'))}</th><th>${esc(t('unit.cpm'))}</th><th>%</th></tr>`;
+      return `<table class="rec-table"><thead>${head}</thead><tbody>${rows.join('')}</tbody></table>`;
+    };
+    const mine = KI.records.list(pack);
+    const all = KI.records.all();
+    $('over-records').innerHTML =
+      `<div><div class="rec-title">${esc(t('rec.title', { lang: app.pack.name }))}</div>` +
+      (mine.length || run ? table(mine, ranks && ranks.rank, false) : '<span class="muted">—</span>') +
+      `</div><div><div class="rec-title">${esc(t('rec.all'))}</div>` +
+      (all.length || run ? table(all, ranks && ranks.rankAll, true) : '<span class="muted">—</span>') +
+      `</div>`;
   }
 
   function fmtTime(sec) {
@@ -319,7 +358,6 @@
 
     if (res.ok) {
       app.mismatch = 0;
-      app.typoGraceUntil = 0; // a correct key ends the typo immunity
       w.addFuel(BAL.fuelPerChar);
       if (res.completed) onWordCompleted(res);
       else KI.audio.play('key');
@@ -340,11 +378,8 @@
         app.mismatch++;
         if (app.mismatch >= 2) toast(t('warn.layout', { layout: KI.layoutOsName(app.layout, KI.i18n.lang) }), 'layout', 5000);
       }
-      // One slip often costs several keystrokes; only the first typo in a short window hurts.
-      const immune = w.time < (app.typoGraceUntil || 0);
-      if (w.level >= BAL.mistakeDamageLevel && !layoutIssue && !immune) {
-        if (w.damageShip(BAL.mistakeDamage(w.level), 'typo')) app.typoGraceUntil = w.time + BAL.typoGrace;
-      }
+      // A repeated typo (same slip, see TypingSession.input) neither counts nor hurts.
+      if (w.level >= BAL.mistakeDamageLevel && !layoutIssue && !res.repeat) w.damageShip(BAL.mistakeDamage(w.level), 'typo');
     }
     renderWord();
   }

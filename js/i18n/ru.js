@@ -54,6 +54,11 @@ KI.registerLocale('ru', {
 
     'over.title': 'Корабль уничтожен',
     'over.newBest': 'Новый рекорд!',
+    'rec.title': 'Рекорды: {lang}',
+    'rec.all': 'Все языки',
+    'rec.lang': 'Язык',
+    'rec.level': 'Ур.',
+    'over.newBestAll': 'Лучший результат среди всех языков!',
     'over.score': 'Очки',
     'over.level': 'Уровень',
     'over.time': 'Время',

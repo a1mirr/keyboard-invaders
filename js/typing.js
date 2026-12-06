@@ -33,6 +33,7 @@
       this.recent = [];
       this.streak = 0;
       this.keyTimes = [];
+      this.graceUntil = 0; // repeated typos before this time (or a correct key) are not counted
       this.stats = { correct: 0, wrong: 0, words: 0, perfect: 0, bestStreak: 0, errorsByChar: Object.create(null) };
       this._setWord(this._pick());
       this.next = this._pick();
@@ -85,13 +86,16 @@
 
     /**
      * Feed one keystroke. `match(ch)` → does this keystroke type layout character ch?
-     * Returns { ok:true } | { ok:true, completed, perfect, length, mult } | { ok:false, expected }
+     * Returns { ok:true } | { ok:true, completed, perfect, length, mult } | { ok:false, expected, repeat? }
+     * One slip often produces several wrong keys in a row: after a typo, further typos are
+     * `repeat` and not counted until a correct key or `typoGrace` seconds of game time.
      */
     input(match, now) {
       const exp = this.expected;
       if (exp === undefined) return { ok: false, expected: exp };
 
       if (this._step(match)) {
+        this.graceUntil = 0;
         this.stats.correct++;
         this.keyTimes.push(now);
         if (this.keyTimes.length > 600) this.keyTimes.splice(0, 300);
@@ -112,6 +116,8 @@
         return { ok: true };
       }
 
+      if (now < this.graceUntil) return { ok: false, expected: exp, repeat: true };
+      this.graceUntil = now + ((KI.BALANCE && KI.BALANCE.typoGrace) || 2);
       this.stats.wrong++;
       this.wordErrors++;
       this.streak = 0;

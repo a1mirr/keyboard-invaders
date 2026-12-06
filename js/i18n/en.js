@@ -54,6 +54,11 @@ KI.registerLocale('en', {
 
     'over.title': 'Ship destroyed',
     'over.newBest': 'New best score!',
+    'rec.title': 'Records: {lang}',
+    'rec.all': 'All languages',
+    'rec.lang': 'Lang',
+    'rec.level': 'Lvl',
+    'over.newBestAll': 'Best score across all languages!',
     'over.score': 'Score',
     'over.level': 'Level',
     'over.time': 'Time',

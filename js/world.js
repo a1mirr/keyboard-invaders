@@ -23,7 +23,7 @@
     hullMax: 100,
     repairOnLevel: 15,
     mistakeDamage: (level) => Math.min(7, 2 + (level - BAL.mistakeDamageLevel) * 0.6),
-    typoGrace: 2, // after a damaging typo, more typos are free for this long or until a correct key
+    typoGrace: 2, // after a typo, more typos are not counted for this long or until a correct key
     repairPerChar: 0.1, // % of the hull repaired per character of a finished word
     repairPerfectMult: 2, // ×repair when the word had no mistakes
     shipSpeed: 340,

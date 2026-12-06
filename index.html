@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Keyboard Invaders</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
   <div id="app">
@@ -113,6 +113,7 @@
       <h2 class="card-title over-title" data-i18n="over.title"></h2>
       <p id="over-newbest" class="new-best hidden" data-i18n="over.newBest"></p>
       <div id="over-stats" class="stats-grid"></div>
+      <div id="over-records" class="records"></div>
       <div class="weak">
         <div class="weak-title" data-i18n="over.weak"></div>
         <div id="over-weak" class="chips"></div>
@@ -125,56 +126,56 @@
     </div>
   </div>
 
-  <!-- engine -->
-  <script src="js/core.js"></script>
+  <!-- engine. Bump ?v= on every release so browsers never mix cached old files with new ones. -->
+  <script src="js/core.js?v=4"></script>
   <!-- interface languages -->
-  <script src="js/i18n/ru.js"></script>
-  <script src="js/i18n/en.js"></script>
-  <script src="js/i18n/hu.js"></script>
-  <script src="js/i18n/pl.js"></script>
-  <script src="js/i18n/uk.js"></script>
-  <script src="js/i18n/de.js"></script>
-  <script src="js/i18n/fr.js"></script>
-  <script src="js/i18n/es.js"></script>
-  <script src="js/i18n/it.js"></script>
-  <script src="js/i18n/pt.js"></script>
-  <script src="js/i18n/tr.js"></script>
-  <script src="js/i18n/zh.js"></script>
-  <script src="js/i18n/ja.js"></script>
-  <script src="js/i18n/ko.js"></script>
+  <script src="js/i18n/ru.js?v=4"></script>
+  <script src="js/i18n/en.js?v=4"></script>
+  <script src="js/i18n/hu.js?v=4"></script>
+  <script src="js/i18n/pl.js?v=4"></script>
+  <script src="js/i18n/uk.js?v=4"></script>
+  <script src="js/i18n/de.js?v=4"></script>
+  <script src="js/i18n/fr.js?v=4"></script>
+  <script src="js/i18n/es.js?v=4"></script>
+  <script src="js/i18n/it.js?v=4"></script>
+  <script src="js/i18n/pt.js?v=4"></script>
+  <script src="js/i18n/tr.js?v=4"></script>
+  <script src="js/i18n/zh.js?v=4"></script>
+  <script src="js/i18n/ja.js?v=4"></script>
+  <script src="js/i18n/ko.js?v=4"></script>
   <!-- keyboard layouts (en-us first: it defines the shared row builders) -->
-  <script src="js/layouts/en-us.js"></script>
-  <script src="js/layouts/hu.js"></script>
-  <script src="js/layouts/ru.js"></script>
-  <script src="js/layouts/pl.js"></script>
-  <script src="js/layouts/europe.js"></script>
-  <script src="js/layouts/cjk.js"></script>
+  <script src="js/layouts/en-us.js?v=4"></script>
+  <script src="js/layouts/hu.js?v=4"></script>
+  <script src="js/layouts/ru.js?v=4"></script>
+  <script src="js/layouts/pl.js?v=4"></script>
+  <script src="js/layouts/europe.js?v=4"></script>
+  <script src="js/layouts/cjk.js?v=4"></script>
   <!-- input methods for CJK -->
-  <script src="js/input/ja.js"></script>
-  <script src="js/input/zh.js"></script>
-  <script src="js/input/ko.js"></script>
+  <script src="js/input/ja.js?v=4"></script>
+  <script src="js/input/zh.js?v=4"></script>
+  <script src="js/input/ko.js?v=4"></script>
   <!-- typing languages (word packs) -->
-  <script src="js/words/hu.js"></script>
-  <script src="js/words/pl.js"></script>
-  <script src="js/words/en.js"></script>
-  <script src="js/words/ru.js"></script>
-  <script src="js/words/uk.js"></script>
-  <script src="js/words/de.js"></script>
-  <script src="js/words/fr.js"></script>
-  <script src="js/words/es.js"></script>
-  <script src="js/words/it.js"></script>
-  <script src="js/words/pt.js"></script>
-  <script src="js/words/tr.js"></script>
-  <script src="js/words/zh.js"></script>
-  <script src="js/words/ja.js"></script>
-  <script src="js/words/ko.js"></script>
+  <script src="js/words/hu.js?v=4"></script>
+  <script src="js/words/pl.js?v=4"></script>
+  <script src="js/words/en.js?v=4"></script>
+  <script src="js/words/ru.js?v=4"></script>
+  <script src="js/words/uk.js?v=4"></script>
+  <script src="js/words/de.js?v=4"></script>
+  <script src="js/words/fr.js?v=4"></script>
+  <script src="js/words/es.js?v=4"></script>
+  <script src="js/words/it.js?v=4"></script>
+  <script src="js/words/pt.js?v=4"></script>
+  <script src="js/words/tr.js?v=4"></script>
+  <script src="js/words/zh.js?v=4"></script>
+  <script src="js/words/ja.js?v=4"></script>
+  <script src="js/words/ko.js?v=4"></script>
   <!-- game -->
-  <script src="js/settings.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/typing.js"></script>
-  <script src="js/keyboard.js"></script>
-  <script src="js/world.js"></script>
-  <script src="js/autopilot.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/settings.js?v=4"></script>
+  <script src="js/audio.js?v=4"></script>
+  <script src="js/typing.js?v=4"></script>
+  <script src="js/keyboard.js?v=4"></script>
+  <script src="js/world.js?v=4"></script>
+  <script src="js/autopilot.js?v=4"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 </html>

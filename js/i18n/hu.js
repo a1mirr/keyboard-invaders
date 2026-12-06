@@ -54,6 +54,11 @@ KI.registerLocale('hu', {
 
     'over.title': 'A hajó megsemmisült',
     'over.newBest': 'Új rekord!',
+    'rec.title': 'Rekordok: {lang}',
+    'rec.all': 'Minden nyelv',
+    'rec.lang': 'Nyelv',
+    'rec.level': 'Szint',
+    'over.newBestAll': 'A legjobb eredmény az összes nyelv közül!',
     'over.score': 'Pontszám',
     'over.level': 'Szint',
     'over.time': 'Idő',
