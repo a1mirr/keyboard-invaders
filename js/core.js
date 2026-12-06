@@ -170,6 +170,8 @@
   KI.registerWordPack = function (def) {
     const trLangs = def.trLangs || [];
     const fields = def.fields || ['text'].concat(trLangs);
+    const seen = new Set();
+    const dupes = [];
     def.tiers = def.tiers
       .map((block) =>
         block
@@ -187,8 +189,19 @@
             });
             return item;
           })
+          // A text appears once per pack, in the first (easiest) tier that lists it.
+          .filter((item) => {
+            if (!item.text) return false;
+            if (seen.has(item.text)) {
+              dupes.push(item.text);
+              return false;
+            }
+            seen.add(item.text);
+            return true;
+          })
       )
       .filter((tier) => tier.length > 0);
+    if (dupes.length) console.warn(`[KI] word pack "${def.id}": duplicates skipped:`, dupes.join(', '));
     KI.wordPacks[def.id] = def;
   };
 

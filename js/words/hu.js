@@ -108,6 +108,109 @@ KI.registerWordPack({
     fut | бежит | runs
     ír | пишет | writes
     főz | готовит | cooks
+    én | я | I
+    te | ты | you
+    ő | он; она | he; she
+    mi | мы | we
+    ti | вы | you (plural)
+    ők | они | they
+    és | и | and
+    de | но | but
+    vagy | или | or
+    csak | только | only
+    már | уже | already
+    hol | где | where
+    ki | кто | who
+    mit | что | what
+    hogy | как; что | how; that
+    hány | сколько | how many
+    kevés | мало | few
+    lent | внизу | below
+    fent | наверху | above
+    bent | внутри | inside
+    kint | снаружи | outside
+    jobb | правый; лучше | right; better
+    bal | левый | left
+    űr | космос | space
+    bab | фасоль | beans
+    dió | орех | walnut
+    méz | мёд | honey
+    rizs | рис | rice
+    tál | миска | bowl
+    villa | вилка | fork
+    kanál | ложка | spoon
+    pohár | стакан | glass
+    torta | торт | cake
+    répa | морковь | carrot
+    gomba | гриб | mushroom
+    fal | стена | wall
+    tető | крыша | roof
+    kapu | ворота | gate
+    tér | площадь | square
+    rét | луг | meadow
+    part | берег | shore
+    domb | холм | hill
+    völgy | долина | valley
+    föld | земля | earth
+    zaj | шум | noise
+    csend | тишина | silence
+    fény | свет | light
+    szín | цвет | colour
+    hang | звук; голос | sound; voice
+    íz | вкус | taste
+    szag | запах | smell
+    doboz | коробка | box
+    kulcs | ключ | key
+    zár | замок; закрывает | lock; closes
+    lámpa | лампа | lamp
+    pad | скамейка | bench
+    zsák | мешок | sack
+    kalap | шляпа | hat
+    sapka | шапка | cap
+    öv | ремень | belt
+    zokni | носки | socks
+    haj | волосы | hair
+    fog | зуб; держит | tooth; holds
+    has | живот | belly
+    hát | спина | back
+    váll | плечо | shoulder
+    ujj | палец | finger
+    szív | сердце | heart
+    vér | кровь | blood
+    bőr | кожа | skin
+    csont | кость | bone
+    gyár | завод | factory
+    nulla | ноль | zero
+    mély | глубокий | deep
+    magas | высокий | tall
+    rövid | короткий | short
+    tiszta | чистый | clean
+    üres | пустой | empty
+    tele | полный | full
+    erős | сильный | strong
+    okos | умный | clever
+    buta | глупый | silly
+    vidám | весёлый | cheerful
+    bátor | смелый | brave
+    vesz | берёт; покупает | takes; buys
+    kér | просит | asks for
+    hall | слышит | hears
+    él | живёт | lives
+    ül | сидит | sits
+    áll | стоит | stands
+    sír | плачет | cries
+    fáj | болит | hurts
+    kap | получает | gets
+    hoz | приносит | brings
+    visz | несёт | carries
+    tesz | кладёт | puts
+    mos | моет | washes
+    nyit | открывает | opens
+    dob | бросает | throws
+    húz | тянет | pulls
+    tol | толкает | pushes
+    lő | стреляет | shoots
+    lép | шагает | steps
     `,
 
     // ---- Tier 2: medium words
@@ -222,6 +325,110 @@ KI.registerWordPack({
     szoknya | юбка | skirt
     főnök | начальник | boss
     fontos | важный | important
+    tányér | тарелка | plate
+    sziget | остров | island
+    árnyék | тень | shadow
+    uborka | огурец | cucumber
+    eper | клубника | strawberry
+    málna | малина | raspberry
+    barack | персик; абрикос | peach; apricot
+    sütemény | пирожное | pastry
+    gulyás | гуляш | goulash
+    lángos | лангош | langos
+    pörkölt | пёркёльт (рагу) | stew
+    kolbász | колбаса | sausage
+    szalonna | сало | bacon
+    olaj | растительное масло | oil
+    bors | чёрный перец | black pepper
+    liszt | мука | flour
+    tészta | тесто; макароны | dough; pasta
+    hosszú | длинный | long
+    széles | широкий | wide
+    keskeny | узкий | narrow
+    piszkos | грязный | dirty
+    gyenge | слабый | weak
+    szomorú | грустный | sad
+    boldog | счастливый | happy
+    fáradt | усталый | tired
+    éhes | голодный | hungry
+    szomjas | испытывающий жажду | thirsty
+    beteg | больной | ill
+    mikor | когда | when
+    miért | почему | why
+    hogyan | как | how
+    mennyi | сколько | how much
+    hirtelen | вдруг | suddenly
+    gyorsan | быстро | quickly
+    lassan | медленно | slowly
+    ugrik | прыгает | jumps
+    fizet | платит | pays
+    vásárol | покупает | shops
+    takarít | убирает | cleans
+    segít | помогает | helps
+    gondol | думает | thinks
+    érez | чувствует | feels
+    felel | отвечает | answers
+    kérdez | спрашивает | asks
+    mond | говорит | says
+    ismer | знает (кого-то) | knows (someone)
+    keres | ищет | searches
+    talál | находит | finds
+    nyer | выигрывает | wins
+    veszít | проигрывает | loses
+    indul | отправляется | departs
+    érkezik | прибывает | arrives
+    utazik | путешествует | travels
+    táncol | танцует | dances
+    énekel | поёт | sings
+    rajzol | рисует | draws
+    épít | строит | builds
+    január | январь | January
+    február | февраль | February
+    március | март | March
+    április | апрель | April
+    május | май | May
+    június | июнь | June
+    július | июль | July
+    október | октябрь | October
+    november | ноябрь | November
+    december | декабрь | December
+    tizenegy | одиннадцать | eleven
+    harminc | тридцать | thirty
+    negyven | сорок | forty
+    ötven | пятьдесят | fifty
+    hatvan | шестьдесят | sixty
+    hetven | семьдесят | seventy
+    nyolcvan | восемьдесят | eighty
+    kilencven | девяносто | ninety
+    állat | животное | animal
+    egér | мышь | mouse
+    medve | медведь | bear
+    farkas | волк | wolf
+    róka | лиса | fox
+    nyúl | кролик; заяц | rabbit; hare
+    tehén | корова | cow
+    disznó | свинья | pig
+    kecske | коза | goat
+    bárány | ягнёнок | lamb
+    csirke | курица | chicken
+    kacsa | утка | duck
+    béka | лягушка | frog
+    kígyó | змея | snake
+    pók | паук | spider
+    méh | пчела | bee
+    lepke | бабочка | butterfly
+    hangya | муравей | ant
+    elefánt | слон | elephant
+    majom | обезьяна | monkey
+    zsiráf | жираф | giraffe
+    tigris | тигр | tiger
+    meteor | метеор | meteor
+    lézer | лазер | laser
+    radar | радар | radar
+    kapitány | капитан | captain
+    pilóta | пилот | pilot
+    csata | битва | battle
+    lövés | выстрел | shot
     `,
 
     // ---- Tier 3: longer words, capitals
@@ -276,6 +483,82 @@ KI.registerWordPack({
     napszemüveg | солнечные очки | sunglasses
     délután | после обеда | afternoon
     csillagos ég | звёздное небо | starry sky
+    paradicsom | помидор | tomato
+    cseresznye | черешня | cherry
+    palacsinta | блинчик | pancake
+    egészséges | здоровый | healthy
+    augusztus | август | August
+    szeptember | сентябрь | September
+    oroszlán | лев | lion
+    támadás | атака | attack
+    robbanás | взрыв | explosion
+    sebesség | скорость | speed
+    csendben | тихо | quietly
+    gyakorlat | упражнение | exercise
+    szótár | словарь | dictionary
+    mondat | предложение | sentence
+    kiejtés | произношение | pronunciation
+    helyesírás | орфография | spelling
+    tolmács | устный переводчик | interpreter
+    fordító | переводчик | translator
+    utazás | путешествие | journey
+    nyaralás | отпуск; каникулы | holiday
+    bőrönd | чемодан | suitcase
+    útlevél | паспорт | passport
+    megálló | остановка | stop
+    közlekedés | транспорт | transport
+    autópálya | автомагистраль | motorway
+    parkoló | парковка | car park
+    benzinkút | заправка | petrol station
+    gyógyszertár | аптека | pharmacy
+    postahivatal | почта | post office
+    rendőrség | полиция | police
+    tűzoltó | пожарный | firefighter
+    mentőautó | скорая помощь | ambulance
+    szemüveg | очки | glasses
+    fogkefe | зубная щётка | toothbrush
+    törölköző | полотенце | towel
+    mosógép | стиральная машина | washing machine
+    porszívó | пылесос | vacuum cleaner
+    kanapé | диван | sofa
+    könyvespolc | книжная полка | bookshelf
+    íróasztal | письменный стол | desk
+    nappali | гостиная | living room
+    előszoba | прихожая | hallway
+    erkély | балкон | balcony
+    lépcső | лестница | stairs
+    felvonó | лифт | lift
+    Debrecen | Дебрецен | Debrecen
+    Szeged | Сегед | Szeged
+    Pécs | Печ | Pécs
+    Győr | Дьёр | Győr
+    Eger | Эгер | Eger
+    Tisza | Тиса | Tisza
+    Hortobágy | Хортобадь | Hortobágy
+    magyar | венгерский | Hungarian
+    orosz | русский | Russian
+    angol | английский | English
+    német | немецкий | German
+    francia | французский | French
+    lengyel | польский | Polish
+    csillagászat | астрономия | astronomy
+    világűr | космическое пространство | outer space
+    űrállomás | космическая станция | space station
+    űrhajós | космонавт | astronaut
+    naprendszer | Солнечная система | solar system
+    műhold | спутник | satellite
+    Föld | Земля | Earth
+    Mars | Марс | Mars
+    holdfény | лунный свет | moonlight
+    napfelkelte | восход солнца | sunrise
+    naplemente | закат | sunset
+    szivárvány | радуга | rainbow
+    villámlás | молния | lightning
+    mennydörgés | гром | thunder
+    hóember | снеговик | snowman
+    karácsony | Рождество | Christmas
+    húsvét | Пасха | Easter
+    szilveszter | канун Нового года | New Year's Eve
     `,
 
     // ---- Tier 4: short phrases
@@ -327,6 +610,54 @@ KI.registerWordPack({
     Nagyon finom. | Очень вкусно. | It's delicious.
     Kérek egy jegyet. | Один билет, пожалуйста. | One ticket, please.
     Indulás! | Поехали! | Let's go!
+    Tűz! | Огонь! | Fire!
+    Hogy hívnak? | Как тебя зовут? | What's your name?
+    Örvendek! | Очень приятно! | Pleased to meet you!
+    Oroszországból jövök. | Я из России. | I'm from Russia.
+    Hány éves vagy? | Сколько тебе лет? | How old are you?
+    Huszonöt éves vagyok. | Мне двадцать пять лет. | I'm twenty-five.
+    Mit csinálsz? | Что ты делаешь? | What are you doing?
+    Mit kérsz? | Что тебе дать? | What would you like?
+    Kérek egy sört. | Пиво, пожалуйста. | A beer, please.
+    A számlát, kérem. | Счёт, пожалуйста. | The bill, please.
+    Fizetni szeretnék. | Я хотел бы расплатиться. | I'd like to pay.
+    Kártyával fizetek. | Я заплачу картой. | I'll pay by card.
+    Hol van a szálloda? | Где гостиница? | Where is the hotel?
+    Merre van a központ? | В какой стороне центр? | Which way is the centre?
+    Balra, aztán jobbra. | Налево, потом направо. | Left, then right.
+    Egyenesen előre. | Прямо вперёд. | Straight ahead.
+    Messze van? | Это далеко? | Is it far?
+    Nincs messze. | Недалеко. | It's not far.
+    Segítség! | Помогите! | Help!
+    Hívjon orvost! | Вызовите врача! | Call a doctor!
+    Rosszul vagyok. | Мне плохо. | I feel unwell.
+    Fáj a fejem. | У меня болит голова. | I have a headache.
+    Nem baj. | Ничего страшного. | Never mind.
+    Semmi gond. | Никаких проблем. | No worries.
+    Persze! | Конечно! | Of course!
+    Talán. | Может быть. | Maybe.
+    Egy pillanat! | Минутку! | Just a moment!
+    Mindjárt jövök. | Сейчас приду. | I'll be right back.
+    Sok szerencsét! | Удачи! | Good luck!
+    Jó utat! | Счастливого пути! | Have a good trip!
+    Jó szórakozást! | Хорошо повеселиться! | Have fun!
+    Jobbulást! | Выздоравливай! | Get well soon!
+    Boldog új évet! | С Новым годом! | Happy New Year!
+    Kellemes ünnepeket! | Хороших праздников! | Happy holidays!
+    Gratulálok! | Поздравляю! | Congratulations!
+    Nagyon jó! | Очень хорошо! | Very good!
+    Ez nagyon szép. | Это очень красиво. | This is very beautiful.
+    Szeretlek. | Я тебя люблю. | I love you.
+    Hiányzol. | Я скучаю по тебе. | I miss you.
+    Hol a kulcs? | Где ключ? | Where's the key?
+    Nyitva van? | Открыто? | Is it open?
+    Zárva van. | Закрыто. | It's closed.
+    Késik a vonat. | Поезд опаздывает. | The train is late.
+    Siess! | Поторопись! | Hurry up!
+    Vigyázz! | Осторожно! | Watch out!
+    Célpont bemérve! | Цель захвачена! | Target locked!
+    Teljes sebességgel előre! | Полный вперёд! | Full speed ahead!
+    Kevés az üzemanyag! | Мало топлива! | Fuel is low!
     `,
 
     // ---- Tier 5: sentences
@@ -357,6 +688,46 @@ KI.registerWordPack({
     Elnézést, hol van a metró? | Простите, где метро? | Excuse me, where is the metro?
     Ez a leves túl sós. | Этот суп слишком солёный. | This soup is too salty.
     Szeretnék egy asztalt két főre. | Я бы хотел столик на двоих. | I'd like a table for two.
+    Minden nap fél órát gyakorolok. | Я тренируюсь по полчаса каждый день. | I practise for half an hour every day.
+    A vonat tíz perc múlva indul. | Поезд отправляется через десять минут. | The train leaves in ten minutes.
+    Tegnap este sokáig olvastam. | Вчера вечером я долго читал. | Last night I read for a long time.
+    Holnap reggel korán kelek. | Завтра утром я рано встаю. | Tomorrow morning I'm getting up early.
+    A boltban kenyeret és tejet vettem. | В магазине я купил хлеб и молоко. | I bought bread and milk at the shop.
+    A testvérem Debrecenben lakik. | Мой брат живёт в Дебрецене. | My brother lives in Debrecen.
+    Ez a város nagyon szép és tiszta. | Этот город очень красивый и чистый. | This city is very beautiful and clean.
+    A kávé túl forró, várok egy kicsit. | Кофе слишком горячий, я немного подожду. | The coffee is too hot, I'll wait a bit.
+    Nyáron a Balatonon nyaralunk. | Летом мы отдыхаем на Балатоне. | In summer we holiday at Lake Balaton.
+    Télen sokszor esik a hó. | Зимой часто идёт снег. | It often snows in winter.
+    A gyerekek a parkban fociznak. | Дети играют в футбол в парке. | The children are playing football in the park.
+    Szeretnék egy jegyet Bécsbe. | Я бы хотел билет до Вены. | I'd like a ticket to Vienna.
+    Melyik busz megy a pályaudvarra? | Какой автобус идёт на вокзал? | Which bus goes to the railway station?
+    Elnézést, beszél ön angolul? | Простите, вы говорите по-английски? | Excuse me, do you speak English?
+    Magyarul még csak keveset értek. | По-венгерски я пока понимаю немного. | I only understand a little Hungarian so far.
+    A magyar nyelv nehéz, de érdekes. | Венгерский язык трудный, но интересный. | Hungarian is difficult but interesting.
+    Az ellenség hajói közelednek. | Вражеские корабли приближаются. | Enemy ships are approaching.
+    A kapitány új parancsot adott. | Капитан отдал новый приказ. | The captain gave a new order.
+    Az űrhajó pajzsa még működik. | Щит корабля ещё работает. | The ship's shield still works.
+    Gépelj gyorsan, mert fogy az üzemanyag! | Печатай быстро, топливо заканчивается! | Type fast, the fuel is running out!
+    Minden helyes betű üzemanyagot ad. | Каждая правильная буква даёт топливо. | Every correct letter gives fuel.
+    A csillagok fényesen ragyognak az égen. | Звёзды ярко сияют в небе. | The stars shine brightly in the sky.
+    A Duna Európa második leghosszabb folyója. | Дунай — вторая по длине река Европы. | The Danube is Europe's second-longest river.
+    Budapest a Duna két partján fekszik. | Будапешт лежит на обоих берегах Дуная. | Budapest lies on both banks of the Danube.
+    A Parlament épülete nagyon híres. | Здание парламента очень знаменито. | The Parliament building is very famous.
+    Vasárnap a nagymamámnál ebédelünk. | В воскресенье мы обедаем у бабушки. | On Sunday we have lunch at my grandmother's.
+    A nagymamám nagyon finom levest főz. | Моя бабушка варит очень вкусный суп. | My grandmother makes very tasty soup.
+    Este a család együtt vacsorázik. | Вечером семья ужинает вместе. | In the evening the family has dinner together.
+    Péntek este moziba megyünk. | В пятницу вечером мы идём в кино. | On Friday evening we're going to the cinema.
+    Kérsz még egy kis teát? | Хочешь ещё немного чаю? | Would you like a little more tea?
+    Köszönöm, már nem kérek. | Спасибо, больше не хочу. | Thank you, no more for me.
+    A boltok vasárnap zárva vannak. | По воскресеньям магазины закрыты. | The shops are closed on Sundays.
+    Mikor nyit ki a múzeum? | Когда открывается музей? | When does the museum open?
+    A múzeum kilenc órakor nyit. | Музей открывается в девять. | The museum opens at nine.
+    Az utcán sok ember sétál. | По улице гуляет много людей. | Many people are walking in the street.
+    A barátom jól beszél magyarul. | Мой друг хорошо говорит по-венгерски. | My friend speaks Hungarian well.
+    Jövőre Magyarországra utazom. | В следующем году я поеду в Венгрию. | Next year I'm travelling to Hungary.
+    A hegyekben friss a levegő. | В горах свежий воздух. | The air is fresh in the mountains.
+    Ma délután esni fog az eső. | Сегодня днём пойдёт дождь. | It will rain this afternoon.
+    Nem találom a kulcsomat. | Я не могу найти свой ключ. | I can't find my key.
     `,
   ],
 });

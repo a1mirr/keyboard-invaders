@@ -29,6 +29,7 @@
       this.pack = pack;
       this.codeMode = pack.match === 'code';
       this.level = 1;
+      this.decks = []; // per tier: words not yet shown in this round
       this.recent = [];
       this.streak = 0;
       this.keyTimes = [];
@@ -203,20 +204,31 @@
       return w;
     }
 
+    /*
+     * Each tier is a shuffled deck: every word of the tier comes once, in random order, before
+     * any word repeats; then the deck is reshuffled. The draw is weighted, so words with the
+     * player's weak characters tend to come earlier in the round.
+     */
     _pick() {
       const tiers = this.pack.tiers;
       let ti = KI.util.weightedIndex(this._tierWeights());
       if (ti < 0) ti = tiers.length - 1;
-      let pool = tiers[ti].filter((it) => !it.broken);
-      if (!pool.length) pool = tiers.flat().filter((it) => !it.broken);
-      const fresh = pool.filter((it) => !this.recent.includes(it.text));
-      const list = fresh.length ? fresh : pool;
-      for (const it of list) KI.prepareItem(this.pack, it);
-      const idx = KI.util.weightedIndex(list.map((it) => this._wordWeight(it)));
-      const item = list[Math.max(0, idx)];
+      let deck = this.decks[ti];
+      if (!deck || !deck.length) deck = this.decks[ti] = this._newDeck(tiers[ti]);
+      if (!deck.length) deck = this._newDeck(tiers.flat()); // tier unusable: any word will do
+      for (const it of deck) KI.prepareItem(this.pack, it);
+      const idx = Math.max(0, KI.util.weightedIndex(deck.map((it) => this._wordWeight(it))));
+      const item = deck.splice(idx, 1)[0];
       this.recent.push(item.text);
       if (this.recent.length > RECENT_SIZE) this.recent.shift();
       return item;
+    }
+
+    /** A fresh deck for a tier, leaving out words just seen so a reshuffle doesn't repeat them. */
+    _newDeck(pool) {
+      const usable = pool.filter((it) => !it.broken);
+      const fresh = usable.filter((it) => !this.recent.includes(it.text) && it !== this.current && it !== this.next);
+      return fresh.length ? fresh : usable.filter((it) => it !== this.current);
     }
   }
 
