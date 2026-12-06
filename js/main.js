@@ -162,6 +162,7 @@
     app.typing = new KI.TypingSession(app.pack);
     $('reading').classList.toggle('hidden', !app.pack.reading);
     app.mismatch = 0;
+    app.typoGraceUntil = 0;
     app.deadTimer = 0;
     app.state = 'playing';
     document.body.classList.add('in-game');
@@ -318,6 +319,7 @@
 
     if (res.ok) {
       app.mismatch = 0;
+      app.typoGraceUntil = 0; // a correct key ends the typo immunity
       w.addFuel(BAL.fuelPerChar);
       if (res.completed) onWordCompleted(res);
       else KI.audio.play('key');
@@ -338,7 +340,11 @@
         app.mismatch++;
         if (app.mismatch >= 2) toast(t('warn.layout', { layout: KI.layoutOsName(app.layout, KI.i18n.lang) }), 'layout', 5000);
       }
-      if (w.level >= BAL.mistakeDamageLevel && !layoutIssue) w.damageShip(BAL.mistakeDamage(w.level), 'typo');
+      // One slip often costs several keystrokes; only the first typo in a short window hurts.
+      const immune = w.time < (app.typoGraceUntil || 0);
+      if (w.level >= BAL.mistakeDamageLevel && !layoutIssue && !immune) {
+        if (w.damageShip(BAL.mistakeDamage(w.level), 'typo')) app.typoGraceUntil = w.time + BAL.typoGrace;
+      }
     }
     renderWord();
   }
@@ -352,6 +358,9 @@
     w.score += Math.round(res.length * 3 * mult);
     w.weaponLevel = mult;
     w.addText(s.x, s.y - 46, '+' + Math.round(bonus + res.length * BAL.fuelPerChar), '#ffc233', 15);
+    const repairPct = res.length * BAL.repairPerChar * (res.perfect ? BAL.repairPerfectMult : 1);
+    const repaired = w.repairShip((repairPct / 100) * BAL.hullMax);
+    if (repaired > 0) w.addText(s.x + 34, s.y - 30, '+' + repaired.toFixed(1), '#6fe3a0', 12);
     if (res.perfect) {
       w.launchMissiles(Math.min(6, 1 + Math.floor(res.length / 4)));
       w.addText(s.x, s.y - 66, t('float.perfect'), '#5dff9d', 14);

@@ -23,6 +23,9 @@
     hullMax: 100,
     repairOnLevel: 15,
     mistakeDamage: (level) => Math.min(7, 2 + (level - BAL.mistakeDamageLevel) * 0.6),
+    typoGrace: 2, // after a damaging typo, more typos are free for this long or until a correct key
+    repairPerChar: 0.1, // % of the hull repaired per character of a finished word
+    repairPerfectMult: 2, // ×repair when the word had no mistakes
     shipSpeed: 340,
     shipAccel: 2600,
     fireCooldown: 0.2,
@@ -200,6 +203,15 @@
       this.emit('damage', { kind, amount: n });
       if (s.hp <= 0) this.killShip();
       return true;
+    }
+
+    /** Repairs the hull by n points; returns how much was actually repaired. */
+    repairShip(n) {
+      const s = this.ship;
+      if (!s.alive || n <= 0) return 0;
+      const was = s.hp;
+      s.hp = Math.min(BAL.hullMax, s.hp + n);
+      return s.hp - was;
     }
 
     killShip() {
