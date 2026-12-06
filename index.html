@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keyboard Invaders</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <main id="stage">
+      <canvas id="canvas"></canvas>
+
+      <div id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip"><span class="hud-label" data-i18n="hud.level"></span><b id="hud-level">1</b></div>
+          <div class="hud-chip"><span class="hud-label" data-i18n="hud.score"></span><b id="hud-score">0</b></div>
+          <div id="level-progress"><div id="level-progress-fill"></div></div>
+        </div>
+        <div class="hud-right">
+          <button id="btn-sound" class="icon-btn" type="button" data-i18n-title="hud.sound">♪</button>
+          <button id="btn-pause" class="icon-btn" type="button" data-i18n-title="hud.pause">❚❚</button>
+        </div>
+      </div>
+
+      <div id="banner"><div id="banner-title"></div><div id="banner-sub"></div></div>
+      <div id="nofuel-warning" data-i18n="warn.noFuel"></div>
+      <div id="toasts"></div>
+    </main>
+
+    <section id="panel">
+      <div id="typing">
+        <div id="stats-row">
+          <div class="stat"><span data-i18n="hud.speed"></span><b id="stat-speed">0</b></div>
+          <div class="stat"><span data-i18n="hud.accuracy"></span><b id="stat-acc">100%</b></div>
+          <div class="stat"><span data-i18n="hud.combo"></span><b id="stat-combo" class="c1">×1</b></div>
+        </div>
+        <div id="word-box">
+          <div id="word"></div>
+          <div id="reading" class="hidden"></div>
+          <div id="translation"></div>
+        </div>
+        <div id="next-row"><span data-i18n="hud.next"></span>: <span id="next-word"></span></div>
+        <div id="bars">
+          <div class="bar" id="bar-fuel">
+            <div class="bar-label">
+              <span data-i18n="hud.fuel"></span>
+              <span><span id="fuel-rate" class="rate"></span> <span id="fuel-val">0%</span></span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="fuel-fill"></div></div>
+          </div>
+          <div class="bar" id="bar-hull">
+            <div class="bar-label">
+              <span data-i18n="hud.hull"></span>
+              <span id="hull-val">100</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="hull-fill"></div></div>
+          </div>
+        </div>
+      </div>
+      <div id="kb-wrap">
+        <div id="finger-hint"></div>
+        <div id="keyboard"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Main menu -->
+  <div id="screen-menu" class="screen">
+    <div class="card menu-card">
+      <h1 class="logo"><span>KEYBOARD</span><span>INVADERS</span></h1>
+      <p class="subtitle" data-i18n="subtitle"></p>
+      <ol class="howto">
+        <li data-i18n="howto.1"></li>
+        <li data-i18n="howto.2"></li>
+        <li data-i18n="howto.3"></li>
+      </ol>
+      <div class="settings-grid">
+        <label class="field"><span data-i18n="menu.uiLang"></span><select id="sel-ui"></select></label>
+        <label class="field"><span data-i18n="menu.inputLang"></span><select id="sel-input"></select></label>
+      </div>
+      <p class="layout-note" id="layout-note"></p>
+      <div class="options">
+        <label class="check"><input type="checkbox" id="opt-showTranslation"><span data-i18n="opt.translation"></span></label>
+        <label class="check"><input type="checkbox" id="opt-showKeyboard"><span data-i18n="opt.keyboard"></span></label>
+        <label class="check"><input type="checkbox" id="opt-fingerColors"><span data-i18n="opt.fingers"></span></label>
+        <label class="check"><input type="checkbox" id="opt-lenient"><span data-i18n="opt.lenient"></span></label>
+        <label class="check"><input type="checkbox" id="opt-sound"><span data-i18n="opt.sound"></span></label>
+      </div>
+      <div class="menu-actions">
+        <button id="btn-start" class="btn primary" type="button" data-i18n="menu.start"></button>
+        <span class="key-hint" data-i18n="menu.pressEnter"></span>
+      </div>
+      <p class="best" id="menu-best"></p>
+    </div>
+  </div>
+
+  <!-- Pause -->
+  <div id="screen-pause" class="screen hidden">
+    <div class="card small-card">
+      <h2 class="card-title" data-i18n="pause.title"></h2>
+      <div class="menu-actions">
+        <button id="btn-resume" class="btn primary" type="button" data-i18n="pause.resume"></button>
+        <button id="btn-quit" class="btn" type="button" data-i18n="pause.menu"></button>
+      </div>
+      <p class="key-hint" data-i18n="pause.hint"></p>
+    </div>
+  </div>
+
+  <!-- Game over -->
+  <div id="screen-over" class="screen hidden">
+    <div class="card">
+      <h2 class="card-title over-title" data-i18n="over.title"></h2>
+      <p id="over-newbest" class="new-best hidden" data-i18n="over.newBest"></p>
+      <div id="over-stats" class="stats-grid"></div>
+      <div class="weak">
+        <div class="weak-title" data-i18n="over.weak"></div>
+        <div id="over-weak" class="chips"></div>
+      </div>
+      <div class="menu-actions">
+        <button id="btn-again" class="btn primary" type="button" data-i18n="over.again"></button>
+        <button id="btn-tomenu" class="btn" type="button" data-i18n="over.menu"></button>
+        <span class="key-hint" data-i18n="over.hint"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- engine -->
+  <script src="js/core.js"></script>
+  <!-- interface languages -->
+  <script src="js/i18n/ru.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/i18n/hu.js"></script>
+  <script src="js/i18n/pl.js"></script>
+  <script src="js/i18n/uk.js"></script>
+  <script src="js/i18n/de.js"></script>
+  <script src="js/i18n/fr.js"></script>
+  <script src="js/i18n/es.js"></script>
+  <script src="js/i18n/it.js"></script>
+  <script src="js/i18n/pt.js"></script>
+  <script src="js/i18n/tr.js"></script>
+  <script src="js/i18n/zh.js"></script>
+  <script src="js/i18n/ja.js"></script>
+  <script src="js/i18n/ko.js"></script>
+  <!-- keyboard layouts (en-us first: it defines the shared row builders) -->
+  <script src="js/layouts/en-us.js"></script>
+  <script src="js/layouts/hu.js"></script>
+  <script src="js/layouts/ru.js"></script>
+  <script src="js/layouts/pl.js"></script>
+  <script src="js/layouts/europe.js"></script>
+  <script src="js/layouts/cjk.js"></script>
+  <!-- input methods for CJK -->
+  <script src="js/input/ja.js"></script>
+  <script src="js/input/zh.js"></script>
+  <script src="js/input/ko.js"></script>
+  <!-- typing languages (word packs) -->
+  <script src="js/words/hu.js"></script>
+  <script src="js/words/pl.js"></script>
+  <script src="js/words/en.js"></script>
+  <script src="js/words/ru.js"></script>
+  <script src="js/words/uk.js"></script>
+  <script src="js/words/de.js"></script>
+  <script src="js/words/fr.js"></script>
+  <script src="js/words/es.js"></script>
+  <script src="js/words/it.js"></script>
+  <script src="js/words/pt.js"></script>
+  <script src="js/words/tr.js"></script>
+  <script src="js/words/zh.js"></script>
+  <script src="js/words/ja.js"></script>
+  <script src="js/words/ko.js"></script>
+  <!-- game -->
+  <script src="js/settings.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/typing.js"></script>
+  <script src="js/keyboard.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/autopilot.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
